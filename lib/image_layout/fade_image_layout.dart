@@ -65,13 +65,20 @@ class RenderFadeImageLayout extends RenderImageLayout {
     _placeholderLayer = LayerHandle<OpacityLayer>();
     _controller!
       ..addListener(_updateOpacity)
-      ..forward(from: 0).whenComplete(_cleanup);
+      ..forward(from: 0).whenComplete(_onStopAnim);
   }
 
   int? _imageAlpha;
   int? _placeholderAlpha;
   LayerHandle<OpacityLayer>? _imageLayer;
   LayerHandle<OpacityLayer>? _placeholderLayer;
+
+  void _onStopAnim() {
+    if (!attached) return;
+    _currentlyIsRepaintBoundary = null;
+    markNeedsCompositingBitsUpdate();
+    _cleanup();
+  }
 
   void _cleanup() {
     _controller?.removeListener(_updateOpacity);
@@ -88,6 +95,8 @@ class RenderFadeImageLayout extends RenderImageLayout {
   bool get isRepaintBoundary =>
       image != null && (_currentlyIsRepaintBoundary ?? false);
   bool? _currentlyIsRepaintBoundary;
+  @override
+  bool get alwaysNeedsCompositing => isRepaintBoundary;
 
   @override
   void detach() {
@@ -105,7 +114,7 @@ class RenderFadeImageLayout extends RenderImageLayout {
     );
     if (oldImageAlpha != _imageAlpha) {
       final bool? wasRepaintBoundary = _currentlyIsRepaintBoundary;
-      _currentlyIsRepaintBoundary = _imageAlpha! > 0;
+      _currentlyIsRepaintBoundary = _imageAlpha != null;
       if (image != null && wasRepaintBoundary != _currentlyIsRepaintBoundary) {
         markNeedsCompositingBitsUpdate();
       }
