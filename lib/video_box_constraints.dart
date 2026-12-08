@@ -24,38 +24,50 @@ class VideoBoxConstraints extends BoxConstraints {
     super.minHeight,
     super.maxHeight,
     required this.videoHeight,
+    required this.minVideoHeight,
   });
 
-  VideoBoxConstraints.tight(super.size, {required this.videoHeight})
-    : super.tight();
+  VideoBoxConstraints.tight(
+    super.size, {
+    required this.videoHeight,
+    required this.minVideoHeight,
+  }) : super.tight();
 
   const VideoBoxConstraints.tightFor({
     super.width,
     super.height,
     required this.videoHeight,
+    required this.minVideoHeight,
   }) : super.tightFor();
 
   const VideoBoxConstraints.tightForFinite({
     super.width,
     super.height,
     required this.videoHeight,
+    required this.minVideoHeight,
   }) : super.tightForFinite();
 
-  VideoBoxConstraints.loose(super.size, {required this.videoHeight})
-    : super.loose();
+  VideoBoxConstraints.loose(
+    super.size, {
+    required this.videoHeight,
+    required this.minVideoHeight,
+  }) : super.loose();
 
   const VideoBoxConstraints.expand({
     super.width,
     super.height,
     required this.videoHeight,
+    required this.minVideoHeight,
   }) : super.expand();
 
   VideoBoxConstraints.fromViewConstraints(
     super.constraints, {
     required this.videoHeight,
+    required this.minVideoHeight,
   }) : super.fromViewConstraints();
 
   final double videoHeight;
+  final double minVideoHeight;
 
   @override
   bool operator ==(Object other) {
@@ -67,6 +79,7 @@ class VideoBoxConstraints extends BoxConstraints {
     }
     return other is VideoBoxConstraints &&
         other.videoHeight == videoHeight &&
+        other.minVideoHeight == minVideoHeight &&
         other.minWidth == minWidth &&
         other.maxWidth == maxWidth &&
         other.minHeight == minHeight &&
@@ -74,11 +87,17 @@ class VideoBoxConstraints extends BoxConstraints {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(videoHeight, minWidth, maxWidth, minHeight, maxHeight);
+  int get hashCode => Object.hash(
+    videoHeight,
+    minVideoHeight,
+    minWidth,
+    maxWidth,
+    minHeight,
+    maxHeight,
+  );
 
   @override
   String toString() {
-    return 'VideoBoxConstraints(videoHeight=$videoHeight), ${super.toString()}';
+    return 'VideoBoxConstraints(videoHeight=$videoHeight, minVideoHeight=$minVideoHeight), ${super.toString()}';
   }
 }
