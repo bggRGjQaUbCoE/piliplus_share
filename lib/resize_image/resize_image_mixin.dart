@@ -62,7 +62,21 @@ mixin ResizedImageMixin<T extends ResizedImage> on State<T> {
 
   void initImage(ImageProvider image) {
     resizeImage = ResizeImageExt(image);
-    if (_imgSize != null) _onSetCacheSize();
+    if (_imgSize != null) {
+      _onSetCacheSize();
+    } else if (widget.isCacheWidth) {
+      final width = widget.width;
+      if (width != null) {
+        _imgSize = Size(width, 0);
+        resizeImage.width = width;
+      }
+    } else {
+      final height = widget.height;
+      if (height != null) {
+        _imgSize = Size(0, height);
+        resizeImage.height = height;
+      }
+    }
   }
 
   Size? _imgSize;
