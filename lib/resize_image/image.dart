@@ -32,7 +32,6 @@ class ResizedImage extends Image {
     super.gaplessPlayback,
     super.isAntiAlias,
     super.filterQuality,
-    super.isPaused,
     this.isCacheWidth = true,
   });
 
@@ -60,7 +59,6 @@ class ResizedImage extends Image {
     super.isAntiAlias,
     Map<String, String>? headers,
     WebHtmlElementStrategy webHtmlElementStrategy = .never,
-    super.isPaused,
     this.isCacheWidth = true,
   }) : super(
          image: NetworkImage(
@@ -92,7 +90,6 @@ class ResizedImage extends Image {
     super.gaplessPlayback,
     super.isAntiAlias,
     super.filterQuality,
-    super.isPaused,
     this.isCacheWidth = true,
   }) : super(
          image: FileImage(file, scale: scale),
@@ -122,7 +119,6 @@ class ResizedImage extends Image {
     super.isAntiAlias,
     String? package,
     super.filterQuality,
-    super.isPaused,
     this.isCacheWidth = true,
   }) : super(
          image: scale != null
@@ -157,7 +153,6 @@ class ResizedImage extends Image {
     super.gaplessPlayback,
     super.isAntiAlias,
     super.filterQuality,
-    super.isPaused,
     this.isCacheWidth = true,
   }) : super(
          image: MemoryImage(bytes, scale: scale),
@@ -183,7 +178,7 @@ class _ResizedImageState extends State<ResizedImage>
   StackTrace? _lastStack;
   ImageStreamCompleterHandle? _completerHandle;
 
-  bool get _isPaused => widget.isPaused;
+  bool _isPaused = false;
 
   @override
   void initState() {
@@ -210,6 +205,8 @@ class _ResizedImageState extends State<ResizedImage>
     if (imgSize == null) return;
 
     _resolveImage();
+
+    _isPaused = !TickerMode.valuesOf(context).enabled;
 
     if (_isPaused && _frameNumber != null) {
       _stopListeningToStream(keepStreamAlive: true);
