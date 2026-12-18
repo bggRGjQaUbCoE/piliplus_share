@@ -114,22 +114,18 @@ mixin ResizedImageMixin<T extends ResizedImage> on State<T> {
   bool _onSetCacheSize() {
     if (widget.isCacheWidth) {
       final width = _imgSize!.width;
-      if (resizeImage.width == width || _isInvalidSize(width)) {
+      if (resizeImage.width == width) {
         return true;
       }
       resizeImage.width = width;
     } else {
       final height = _imgSize!.height;
-      if (resizeImage.height == height || _isInvalidSize(height)) {
+      if (resizeImage.height == height) {
         return true;
       }
       resizeImage.height = height;
     }
     return false;
-  }
-
-  static bool _isInvalidSize(double dimension) {
-    return dimension == 0 || dimension == .infinity;
   }
 
   Timer? _resizeTimer;

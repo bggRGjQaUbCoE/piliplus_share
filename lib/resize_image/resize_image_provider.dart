@@ -54,17 +54,31 @@ class ResizeImageExtKey {
 class ResizeImageExt extends ImageProvider<ResizeImageExtKey> {
   ResizeImageExt(
     this.imageProvider, {
-    this.width,
-    this.height,
+    this._width,
+    this._height,
     this.policy = .exact,
     this.allowUpscaling = false,
   });
 
   final ImageProvider imageProvider;
 
-  double? width;
+  double? _width;
+  double? get width => _width;
+  set width(double? value) {
+    if (value != null && _isInvalidSize(value)) value = null;
+    _width = value;
+  }
 
-  double? height;
+  double? _height;
+  double? get height => _height;
+  set height(double? value) {
+    if (value != null && _isInvalidSize(value)) value = null;
+    _height = value;
+  }
+
+  static bool _isInvalidSize(double dimension) {
+    return dimension == 0 || dimension == .infinity;
+  }
 
   final ResizeImagePolicy policy;
 
